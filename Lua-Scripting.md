@@ -1,0 +1,21 @@
+# Lua Scripting
+
+Kyros runs Lua scripts in a restricted host. Scripts can react to chat events, add commands and menus, store data, create controlled network connections, and register chat providers.
+
+## Managing scripts
+
+Open **Lua Scripts** from the toolbar.
+
+- **Load** registers and starts a script. The picker begins in the portable `Scripts` folder but may select an external file.
+- **Unload** stops the script, closes its resources, revokes network access, and removes its registration without deleting the file.
+- Saving a loaded script reloads it. If the new version fails, Kyros keeps the previous working runtime.
+
+Only one registered script may use a given filename, regardless of folder. The script list shows filenames; hover for the full path.
+
+Equivalent commands are `/lua load|l`, `/lua unload|u`, and `/lua reload|r`.
+
+## Safety
+
+Only load scripts you trust. Scripts are sandboxed, but they may send messages or commands on your behalf and may request network access. Network approval is tied to the script's identity, content fingerprint, transport, host, and port.
+
+Continue with [[Lua API Reference]] or [[Creating Providers]]. The complete authoritative reference is the [Lua Scripting Guide](https://github.com/Tewl-hs/Kyros/blob/main/docs/LUA_SCRIPTING.md).

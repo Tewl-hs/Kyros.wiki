@@ -1,0 +1,30 @@
+# Lua API Reference
+
+This page is a map of the Lua API. The authoritative details and examples are in the [Lua Scripting Guide](https://github.com/Tewl-hs/Kyros/blob/main/docs/LUA_SCRIPTING.md).
+
+## Communication and state
+
+- `echo(...)` routes formatted output to Server, Raw, channels, direct messages, or `@active`.
+- Context values expose client, provider, profile, identity, connection, endpoint, uptime, active-window, and selected-nickname state.
+- IRC snapshots expose channels and their users without exposing WPF controls.
+
+## Events
+
+Scripts register handlers with `on(event, callback)`. Events cover connection state, raw lines, messages, actions, joins, parts, quits, kicks, nick changes, topics, modes, notices, CTCP, numerics, errors, and application-theme changes. Most display events are cancelable with `e.prevent_default()`.
+
+## Networking and data
+
+- `net.tcp()` and `net.tls()` create outbound clients.
+- `net.udp()` supports local UDP binding and datagrams.
+- `net.websocket()` creates outbound WebSocket clients.
+- HTTP response parsing, JSON, and secure XML helpers are included.
+
+## Utilities
+
+The API includes timers, persistent storage, shared variables, regular expressions, exact decimal and 64-bit integer helpers, ISO-8601 date/time calculations, Base64, URL encoding, UUIDs, SHA-256, HMAC-SHA256, legacy MD5, semantic-version comparison, token helpers, and mIRC formatting helpers.
+
+## User interface extensions
+
+Scripts may add aliases, macros, command functions, themed dialogs, context-menu entries, and audio playback from user-approved folders.
+
+See also [[Creating Providers]].
