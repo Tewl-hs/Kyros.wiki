@@ -6,11 +6,13 @@ This page is a map of the Lua API. The authoritative details and examples are in
 
 - `echo(...)` routes formatted output to Server, Raw, channels, direct messages, or `@active`.
 - Context values expose client, provider, profile, identity, connection, endpoint, uptime, active-window, and selected-nickname state.
-- IRC snapshots expose channels and their users without exposing WPF controls.
+- IRC snapshots expose channels and their users without exposing WPF controls. On capable IRCv3 servers, member snapshots can also include username, hostname, account, account identifier, real name, away state and message, bot status, and all membership modes.
 
 ## Events
 
-Scripts register handlers with `on(event, callback)`. Events cover connection state, raw lines, messages, actions, joins, parts, quits, kicks, nick changes, topics, modes, notices, CTCP, numerics, errors, and application-theme changes. Most display events are cancelable with `e.prevent_default()`.
+Scripts register handlers with `on(event, callback)`. Events cover connection state, raw lines, messages, actions, joins, parts, quits, kicks, nick changes, topics, modes, notices, CTCP, numerics, errors, and application-theme changes. IRCv3 adds lossless parsed `irc` events plus `away`, `unaway`, `extended_join`, `account`, `chghost`, and `setname`; unknown commands use the `unsupported` event. Most display events are cancelable with `e.prevent_default()`.
+
+The parsed `irc` event preserves the original line, command, ordered parameters, prefix fields, trailing parameter, server time, and every standard, draft, client-only, or vendor-specific message tag. Existing event fields and `e:get(...)` token positions remain compatible when tags are present.
 
 ## Networking and data
 

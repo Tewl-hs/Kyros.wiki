@@ -18,6 +18,10 @@ The handle returned by `provider.register(...)` reports connection state, status
 
 For a protocol adapter, `handle:irc(line)` injects one normalized incoming IRC line into Kyros's native parser. The standard IRC pipeline then owns windows, nicklists, topics, numerics, Lua IRC events, and transcript themes. Lines must not contain CR, LF, or NUL and are limited to 32 KiB.
 
+`handle:irc(line)` accepts both ordinary IRC and IRCv3-tagged lines. Injected IRCv3 lines use the same tag parser, channel processing, enriched member state, Lua events, and theme handling as the built-in IRC provider. Kyros does not require an InspIRCd-specific namespace and preserves unknown standard, draft, client-only, and vendor tags.
+
+Providers own their sockets and therefore remain responsible for any `CAP LS`, `CAP REQ`, `CAP ACK`/`NAK`, and `CAP END` exchange required by their upstream service. The built-in IRC provider performs that negotiation automatically; Kyros does not send capability commands through a custom provider on its behalf.
+
 ## Cleanup
 
 The disconnect callback should stop provider work and close resources. Kyros still forcibly closes script-owned sockets when a script unloads, so a missing or empty callback cannot leave those resources running.

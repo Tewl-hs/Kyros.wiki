@@ -1,6 +1,6 @@
 # Kyros Documentation
 
-Kyros is a Windows IRC client with configurable connection profiles, automation, themes, an independent IRC color palette, and sandboxed Lua scripting with provider support.
+Kyros is a Windows IRC client with cross-server IRCv3 support, configurable connection profiles, automation, themes, an independent IRC color palette, and sandboxed Lua scripting with provider support.
 
 ## Start here
 
