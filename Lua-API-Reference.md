@@ -5,6 +5,7 @@ This page is a map of the Lua API. The authoritative details and examples are in
 ## Communication and state
 
 - `echo(...)` routes formatted output to Server, Raw, channels, direct messages, or `@active`.
+- `input(line)` and `input(target, line)` process client commands, aliases, and macros through the normal input pipeline with variables, identifiers, and window context. Lua-originated input cannot execute `/lua`, even indirectly through expansion.
 - Context values expose client, provider, profile, identity, connection, endpoint, uptime, active-window, and selected-nickname state.
 - IRC snapshots expose channels and their users without exposing WPF controls. On capable IRCv3 servers, member snapshots can also include username, hostname, account, account identifier, real name, away state and message, bot status, and all membership modes.
 
