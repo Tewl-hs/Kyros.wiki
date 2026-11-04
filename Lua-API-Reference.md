@@ -31,6 +31,6 @@ The API includes timers, persistent storage, shared variables, regular expressio
 
 ## User interface extensions
 
-Scripts may add aliases, macros, command functions, themed dialogs, context-menu entries, and audio playback from user-approved folders.
+Scripts may add aliases, macros, command functions, themed fixed-size dialogs, context-menu entries, and audio playback from user-approved folders. Dialogs support labels, status text, text boxes, lists, checkboxes, buttons, aligned rows, enabled state, explicit widths and margins, and change/click/selection events. Lua dialogs intentionally cannot be resized, minimized, or maximized.
 
 See also [[Creating Providers]].
