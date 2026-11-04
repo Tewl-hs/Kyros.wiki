@@ -23,6 +23,7 @@ Lua always receives complete channel identifiers rather than sidebar display lab
 - `net.udp()` supports local UDP binding and datagrams.
 - `net.websocket()` creates outbound WebSocket clients.
 - HTTP response parsing, JSON, and secure XML helpers are included.
+- `file.write`, `append`, `read`, `exists`, `mkdir`, `list`, and `delete` provide identity-isolated UTF-8 text storage under `Scripts/Data`; `file.write_table` and `file.read_table` persist JSON-compatible Lua hash tables and arrays.
 
 ## Utilities
 

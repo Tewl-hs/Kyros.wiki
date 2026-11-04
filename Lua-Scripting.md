@@ -4,6 +4,8 @@ The portable release includes `xvaliant-theme.lua` and registers it as the defau
 
 Use `input(line)` or `input(target, line)` when a script needs to process text as though it were entered in a Kyros input box. This can invoke client commands and Lua aliases/macros with normal `${variables}`, `{identifiers}`, command functions, positional macro arguments, and window context. Lua input cannot execute `/lua` directly or through an expansion, and nested execution is limited to eight levels.
 
+The sandboxed `file` API gives each script a separate identity-hashed directory under `Scripts/Data`. Scripts can create nested directories and UTF-8 text files, list and delete files, and persist JSON-compatible hash tables or arrays with `file.write_table`/`file.read_table`. Absolute/traversal paths, reparse points, executable or script extensions, and excessive storage are rejected.
+
 Kyros runs Lua scripts in a restricted host. Scripts can react to chat events, add commands and menus, store data, create controlled network connections, and register chat providers.
 
 ## Managing scripts
