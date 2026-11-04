@@ -14,6 +14,8 @@ Scripts register handlers with `on(event, callback)`. Events cover connection st
 
 The parsed `irc` event preserves the original line, command, ordered parameters, prefix fields, trailing parameter, server time, and every standard, draft, client-only, or vendor-specific message tag. Existing event fields and `e:get(...)` token positions remain compatible when tags are present.
 
+Lua always receives complete channel identifiers rather than sidebar display labels. Names made from repeated prefix characters—such as `##` and `###channel`—remain unchanged in snapshots, event `channel`/`target` fields, active-window context, and message routing.
+
 ## Networking and data
 
 - `net.tcp()` and `net.tls()` create outbound clients.

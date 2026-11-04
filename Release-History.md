@@ -4,7 +4,7 @@ The complete release history is maintained in [RELEASE_NOTES.md](https://github.
 
 ## Current release
 
-- [Kyros 1.1.4](https://github.com/Tewl-hs/Kyros/releases/tag/v1.1.4) — cross-server IRCv3 capability negotiation, tagged-message parsing, enriched nicklist identity and away state, expanded Lua events, provider IRCv3 support, and theme-switching fixes.
+- [Kyros 1.1.4](https://github.com/Tewl-hs/Kyros/releases/tag/v1.1.4) — cross-server IRCv3 capability negotiation, tagged-message parsing, enriched nicklist identity and away state, expanded Lua events, repeated-prefix channel-name support, provider IRCv3 support, and theme-switching fixes.
 
 ## Earlier releases
 
