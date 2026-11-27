@@ -16,6 +16,8 @@ Optional callbacks include action, join, part, MOTD, channel list, and OAuth sup
 
 The handle returned by `provider.register(...)` reports connection state, status, sanitized Raw traffic, conversations, topics, users, messages, MOTD, channel-list entries, and protected-secret updates.
 
+Use `handle:presence(conversation, nickname, away[, message])` to update one member’s away state in a specific conversation. Pass `false` for `away` to clear the away state and message.
+
 For a protocol adapter, `handle:irc(line)` injects one normalized incoming IRC line into Kyros's native parser. The standard IRC pipeline then owns windows, nicklists, topics, numerics, Lua IRC events, and transcript themes. Lines must not contain CR, LF, or NUL and are limited to 32 KiB.
 
 `handle:irc(line)` accepts both ordinary IRC and IRCv3-tagged lines. Injected IRCv3 lines use the same tag parser, channel processing, enriched member state, Lua events, and theme handling as the built-in IRC provider. Kyros does not require an InspIRCd-specific namespace and preserves unknown standard, draft, client-only, and vendor tags.

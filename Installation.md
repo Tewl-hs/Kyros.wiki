@@ -10,7 +10,7 @@ The .NET SDK is not required.
 ## Install the portable release
 
 1. Download the portable ZIP and `.sha256` file from the [latest official release](https://github.com/Tewl-hs/Kyros/releases/latest).
-2. Verify the ZIP's SHA-256 checksum when possible.
+2. Run `Get-FileHash .\Kyros-v1.2.0-portable-win-x64.zip -Algorithm SHA256` in PowerShell and compare the result with the downloaded checksum for 1.2.0.
 3. Extract the complete ZIP to a writable folder.
 4. Run `Kyros.exe` from the extracted folder. Do not run it from inside the ZIP.
 

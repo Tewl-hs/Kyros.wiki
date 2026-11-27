@@ -20,7 +20,7 @@ Kyros is a Windows IRC client with cross-server IRCv3 support, configurable conn
 
 ## Project information
 
-- [[Release History]]
+- [[Release History]] — Kyros 1.2.0 and earlier releases
 - [[Architecture]]
 - [Latest Kyros release](https://github.com/Tewl-hs/Kyros/releases/latest)
 - [Public release repository](https://github.com/Tewl-hs/Kyros)
